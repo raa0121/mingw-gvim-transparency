@@ -1,7 +1,7 @@
 # Maintainer: raa0121 <raa0121@gmail.com>
 pkgname="${MINGW_PACKAGE_PREFIX}-gvim-transparency"
 pkgver=9.2.1571
-pkgrel=1
+pkgrel=2
 pkgdesc="Vi Improved, a highly configurable, improved version of the vi text editor."
 arch=('any')
 url="http://www.vim.org"
