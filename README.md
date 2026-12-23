@@ -24,6 +24,18 @@ or
 pacman -Sy mingw-w64-ucrt-x86_64-gvim-transparency
 ```
 
+### Verify
+The packages have [artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations) that prove they were built by this repository's GitHub Actions workflow. pacman does not check them, so use the [GitHub CLI](https://cli.github.com/) to verify a package downloaded from [Releases](https://github.com/raa0121/mingw-gvim-transparency/releases) or found in `/var/cache/pacman/pkg`.
+
+```
+gh attestation verify mingw-w64-ucrt-x86_64-gvim-transparency-<version>-any.pkg.tar.zst \
+  --repo raa0121/mingw-gvim-transparency \
+  --signer-workflow raa0121/mingw-gvim-transparency/.github/workflows/build-package.yml \
+  --source-ref refs/tags/<version>
+```
+
+`<version>` is the release tag, such as `9.2.1541-1`. The attested source commit is the one the tag points to.
+
 ### Setting
 Set your enviroment.
 

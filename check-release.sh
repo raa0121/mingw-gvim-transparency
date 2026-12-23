@@ -1,6 +1,6 @@
 #!/bin/bash
-# Decides whether CI has to build and release, and writes skip/changed/version
-# to $GITHUB_OUTPUT. A build is needed when update-version.sh bumped PKGBUILD,
+# Decides whether CI has to tag and release, and writes skip/changed/version
+# to $GITHUB_OUTPUT. A release is needed when update-version.sh bumped PKGBUILD,
 # and also when PKGBUILD was bumped by hand but that version has no release yet.
 set -euo pipefail
 

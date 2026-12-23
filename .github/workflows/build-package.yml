@@ -1,0 +1,68 @@
+name: Build Package
+
+on:
+  workflow_call:
+
+# The caller grants the permissions: id-token and attestations are needed only
+# when building a tag.
+jobs:
+  build:
+    runs-on: windows-latest
+
+    strategy:
+      matrix:
+        arch: [x64, ucrt64]
+        include:
+          - arch: x64
+            varch: x86_64
+            msystem: MINGW64
+          - arch: ucrt64
+            varch: ucrt-x86_64
+            msystem: UCRT64
+
+    steps:
+    - name: Initalize
+      shell: bash
+      run: |
+        git config --global core.autocrlf input
+
+    - uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
+
+    - uses: msys2/setup-msys2@v2.33.0
+      with:
+        update: true
+        install: mingw-w64-${{ matrix.varch }}-toolchain base-devel
+        msystem: ${{ matrix.msystem }}
+        path-type: inherit
+
+    - name: Check version
+      if: github.ref_type == 'tag'
+      shell: bash
+      run: |
+        pkgver=$(sed -n 's/^pkgver=//p' PKGBUILD)
+        pkgrel=$(sed -n 's/^pkgrel=//p' PKGBUILD)
+        if [ "${pkgver}-${pkgrel}" != "$GITHUB_REF_NAME" ]; then
+          echo "PKGBUILD is ${pkgver}-${pkgrel}, but the tag is ${GITHUB_REF_NAME}" >&2
+          exit 1
+        fi
+
+    - name: Build
+      shell: msys2 {0}
+      run: |
+        makepkg -s --noconfirm
+        ls -l
+
+    - name: Attest build provenance
+      if: github.ref_type == 'tag'
+      uses: actions/attest@v4.2.2
+      with:
+        subject-path: ./mingw-*.pkg.tar.zst
+
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: gvim-transparency-${{ matrix.varch }}
+        path: ./mingw-*.pkg.tar.zst
+        if-no-files-found: error
