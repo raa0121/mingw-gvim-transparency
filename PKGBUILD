@@ -1,7 +1,7 @@
 # Maintainer: raa0121 <raa0121@gmail.com>
 pkgname="${MINGW_PACKAGE_PREFIX}-gvim-transparency"
 pkgver=9.2.1584
-pkgrel=1
+pkgrel=2
 pkgdesc="Vi Improved, a highly configurable, improved version of the vi text editor."
 arch=('any')
 url="http://www.vim.org"
@@ -29,7 +29,7 @@ source=("https://github.com/vim/vim/archive/v$pkgver.tar.gz"
         "Makefile")
 md5sums=('7450b5111d17e59d231ab6f411bc2085'
          '0f19845fd837e85561bca13da08bdcb8'
-         '0c87e86d155b9272ee52979e5478fc37')
+         '2d60bd6dec9349aaf1eeedaf4d89c9f0')
 
 noextract=("v$pkgver.tar.gz")
 validpgpkeys=()
