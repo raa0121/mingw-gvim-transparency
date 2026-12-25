@@ -1,11 +1,11 @@
 # mingw-gvim-transparency
 [![Build Vim](https://github.com/raa0121/mingw-gvim-transparency/workflows/Build%20Vim/badge.svg)](https://github.com/raa0121/mingw-gvim-transparency/actions)
 
-This provides Vim packages for mingw64 and ucrt64. This Vim has +python3/dyn and +lua/dyn, iconv/dyn and [kaoriya's transparency patch](https://github.com/koron/vim-kaoriya-patches/blob/master/master/2020-windows_transparency.diff) enabled.
+This provides Vim packages for ucrt64. This Vim has +python3/dyn and +lua/dyn, iconv/dyn and [kaoriya's transparency patch](https://github.com/koron/vim-kaoriya-patches/blob/master/master/2020-windows_transparency.diff) enabled.
 
 The packages will be built at 0:00 UTC everyday.
 
-mingw32 (i686) packages are no longer provided, because MSYS2 is phasing out its 32-bit environments and the dependencies are no longer available there.
+mingw32 (i686) and mingw64 (msvcrt) packages are no longer provided, because MSYS2 is phasing out these environments and the dependencies are no longer available there.
 
 ## How to use
 ### Install
@@ -17,12 +17,16 @@ SigLevel = Never
 ```
 
 ```
-pacman -Sy mingw-w64-x86_64-gvim-transparency
-```
-or
-```
 pacman -Sy mingw-w64-ucrt-x86_64-gvim-transparency
 ```
+
+### Migrate from mingw64
+```
+pacman -R mingw-w64-x86_64-gvim-transparency
+pacman -Sy mingw-w64-ucrt-x86_64-gvim-transparency
+```
+
+Then change `mingw64` to `ucrt64` in `VIM`, `VIMRUNTIME` and `PATH`.
 
 ### Verify
 The packages have [artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations) that prove they were built by this repository's GitHub Actions workflow. pacman does not check them, so use the [GitHub CLI](https://cli.github.com/) to verify a package downloaded from [Releases](https://github.com/raa0121/mingw-gvim-transparency/releases) or found in `/var/cache/pacman/pkg`.
@@ -41,21 +45,11 @@ Set your enviroment.
 
 #### msys2 bash
 ```
-VIM=/mingw64/share/vim
-VIMRUNTIME=/mingw64/share/vim/runtime
-```
-or
-```
 VIM=/ucrt64/share/vim
 VIMRUNTIME=/ucrt64/share/vim/runtime
 ```
 
 #### Windows native
-```
-VIM=C:\msys64\mingw64\share\vim
-VIMRUNTIME=C:\msys64\mingw64\share\vim\runtime
-```
-or
 ```
 VIM=C:\msys64\ucrt64\share\vim
 VIMRUNTIME=C:\msys64\ucrt64\share\vim\runtime

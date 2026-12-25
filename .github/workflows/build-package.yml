@@ -9,17 +9,6 @@ jobs:
   build:
     runs-on: windows-latest
 
-    strategy:
-      matrix:
-        arch: [x64, ucrt64]
-        include:
-          - arch: x64
-            varch: x86_64
-            msystem: MINGW64
-          - arch: ucrt64
-            varch: ucrt-x86_64
-            msystem: UCRT64
-
     steps:
     - name: Initalize
       shell: bash
@@ -33,8 +22,8 @@ jobs:
     - uses: msys2/setup-msys2@v2.33.0
       with:
         update: true
-        install: mingw-w64-${{ matrix.varch }}-toolchain base-devel
-        msystem: ${{ matrix.msystem }}
+        install: mingw-w64-ucrt-x86_64-toolchain base-devel
+        msystem: UCRT64
         path-type: inherit
 
     - name: Check version
@@ -63,6 +52,6 @@ jobs:
     - name: Upload Artifact
       uses: actions/upload-artifact@v7.0.2
       with:
-        name: gvim-transparency-${{ matrix.varch }}
+        name: gvim-transparency
         path: ./mingw-*.pkg.tar.zst
         if-no-files-found: error
