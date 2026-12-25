@@ -22,7 +22,7 @@ jobs:
       contents: write
 
     steps:
-    - uses: msys2/setup-msys2@v2.33.0
+    - uses: msys2/setup-msys2@v2.35.0
       with:
         update: true
         install: base-devel

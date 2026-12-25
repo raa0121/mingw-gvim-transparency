@@ -39,7 +39,7 @@ jobs:
         # A run that waited for another one must see the commit that one pushed.
         ref: master
 
-    - uses: msys2/setup-msys2@v2.33.0
+    - uses: msys2/setup-msys2@v2.35.0
       with:
         update: true
         install: base-devel
