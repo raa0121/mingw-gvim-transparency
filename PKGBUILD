@@ -1,6 +1,6 @@
 # Maintainer: raa0121 <raa0121@gmail.com>
 pkgname="${MINGW_PACKAGE_PREFIX}-gvim-transparency"
-pkgver=9.2.1617
+pkgver=9.2.1629
 pkgrel=1
 pkgdesc="Vi Improved, a highly configurable, improved version of the vi text editor."
 arch=('any')
@@ -22,7 +22,7 @@ changelog=
 source=("https://github.com/vim/vim/archive/v$pkgver.tar.gz"
         "https://github.com/koron/vim-kaoriya-patches/raw/refs/heads/master/master/2020-windows_transparency.diff"
         "Makefile")
-md5sums=('e24e9c8362da37c70b5946263b659462'
+md5sums=('62aba5af11489d29f3122f0f2ecdbfdf'
          '0f19845fd837e85561bca13da08bdcb8'
          '2d60bd6dec9349aaf1eeedaf4d89c9f0')
 
